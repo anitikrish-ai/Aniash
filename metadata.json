@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Aniash",
+  "description": "A premium, cinematic anime streaming platform with a futuristic glassmorphism design and smooth, immersive animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

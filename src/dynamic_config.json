@@ -1,0 +1,56 @@
+{
+  "apis": [
+    {
+      "id": "anikoto-series",
+      "name": "Anikoto Series API",
+      "baseUrl": "https://anikotoapi.site",
+      "endpointStructure": "/series/:id",
+      "headers": "{\n  \"Content-Type\": \"application/json\"\n}",
+      "queryParams": "",
+      "authMethod": "None",
+      "responseMapping": "{\n  \"episodes\": \"episodes\",\n  \"total\": \"totalEpisodes\"\n}",
+      "priority": 1,
+      "enabled": true,
+      "type": "series"
+    },
+    {
+      "id": "anikoto-recent",
+      "name": "Anikoto Recent Episodes",
+      "baseUrl": "https://anikotoapi.site",
+      "endpointStructure": "/recent-anime",
+      "headers": "{\n  \"Content-Type\": \"application/json\"\n}",
+      "queryParams": "per_page=20",
+      "authMethod": "None",
+      "responseMapping": "",
+      "priority": 1,
+      "enabled": true,
+      "type": "recent"
+    }
+  ],
+  "players": [
+    {
+      "id": "megaplay",
+      "name": "MegaPlay",
+      "baseUrl": "https://megaplay.buzz",
+      "embedUrlPattern": "https://megaplay.buzz/stream/s-2/{episodeId}/{language}",
+      "priority": 1,
+      "enabled": true
+    },
+    {
+      "id": "vidnest",
+      "name": "VidNest",
+      "baseUrl": "https://vidnest.fun",
+      "embedUrlPattern": "https://vidnest.fun/anime/{animeId}/{episodeNum}/{language}",
+      "priority": 2,
+      "enabled": true
+    },
+    {
+      "id": "animepahe",
+      "name": "AnimePahe",
+      "baseUrl": "https://vidnest.fun",
+      "embedUrlPattern": "https://vidnest.fun/animepahe/{animeId}/{episodeNum}/{language}",
+      "priority": 3,
+      "enabled": true
+    }
+  ]
+}

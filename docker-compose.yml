@@ -1,0 +1,21 @@
+# ════════════════════════════════════════════════════════════════════════
+# DOCKER COMPOSE CONFIGURATION (docker-compose.yml)
+# Supports orchestrating local container builds and deployments
+# ════════════════════════════════════════════════════════════════════════
+
+version: '3.8'
+
+services:
+  aniash:
+    container_name: aniash_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_URL=${APP_URL}
+    restart: always

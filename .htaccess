@@ -1,0 +1,36 @@
+# ════════════════════════════════════════════════════════════════════════
+# APACHE DIRECTORY CONFIGURATION (.htaccess)
+# Designed for SPA routing, URL rewriting, and nested browser refreshes
+# Support for InfinityFree and other shared hosting providers
+# ════════════════════════════════════════════════════════════════════════
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Prevent rewriting for existing physical files and folders
+  # (Crucial for assets like CSS, JS, images, fonts)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 2. Redirect all SPA routes starting with /app/ to /app/index.html
+  # Supports routes like /app/home, /app/watch/:animeId, /app/trending, etc.
+  RewriteRule ^app(/.*)?$ app/index.html [L]
+
+  # 3. Redirect all other non-existing paths to the main landing page /index.html
+  RewriteRule ^(.*)$ index.html [L]
+</IfModule>
+
+# Prevent directory listing for security
+Options -Indexes
+
+# Set correct MIME types for assets
+<IfModule mod_mime.c>
+  AddType application/javascript js mjs
+  AddType text/css css
+  AddType image/svg+xml svg
+  AddType application/json json
+  AddType font/woff woff
+  AddType font/woff2 woff2
+</IfModule>

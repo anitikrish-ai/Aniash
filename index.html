@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animelok - Premium Anime Streaming Platform</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #020205;
+        color: #f3f4f6;
+        scroll-behavior: smooth;
+      }
+      .font-display {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      /* Custom Animations */
+      @keyframes glowPulse {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 0.35; }
+      }
+      .glow-bg {
+        animation: glowPulse 8s infinite ease-in-out;
+      }
+      /* Title Reveal */
+      .char {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+        animation: revealChar 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes revealChar {
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body class="relative overflow-x-hidden min-h-screen">
+    <!-- Ambient Light follows cursor -->
+    <div id="cursor-glow" class="fixed w-[600px] h-[600px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 bg-blue-600/10 blur-[130px] z-10 transition-transform duration-300 ease-out will-change-transform"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-white/5 bg-black/40 px-6 py-4 transition-all duration-300" id="navbar">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <a href="/app/home" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-display font-bold text-lg tracking-wider text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            A
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-white group-hover:text-blue-400 transition-colors">Animelok</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+          <a href="/app/home" class="hover:text-white transition-colors">Home</a>
+          <a href="/app/trending" class="hover:text-white transition-colors">Trending</a>
+          <a href="/app/anime-list" class="hover:text-white transition-colors">Anime List</a>
+          <a href="/app/latest" class="hover:text-white transition-colors">Latest Episodes</a>
+          <a href="/app/schedules" class="hover:text-white transition-colors">Schedules</a>
+          <a href="/app/account" class="hover:text-white transition-colors text-purple-400">Support Us</a>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="flex items-center gap-4">
+          <a href="/app/search" class="p-2 text-gray-400 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </a>
+          <a href="/app/home" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white shadow-lg shadow-blue-600/25 border border-white/10 hover:border-white/20 hover:shadow-xl hover:shadow-blue-600/35 active:scale-[0.98] transition-all">
+            Start Watching
+          </a>
+          <!-- Mobile Menu Button -->
+          <button class="md:hidden p-2 text-gray-400 hover:text-white transition-colors" id="mobile-menu-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg hidden flex-col justify-center items-center gap-8 text-2xl font-display font-medium transition-all duration-300" id="mobile-menu">
+      <button class="absolute top-6 right-6 p-2 text-gray-400 hover:text-white transition-colors" id="mobile-menu-close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+      <a href="/app/home" class="hover:text-blue-400 transition-colors">Home</a>
+      <a href="/app/trending" class="hover:text-blue-400 transition-colors">Trending</a>
+      <a href="/app/anime-list" class="hover:text-blue-400 transition-colors">Anime List</a>
+      <a href="/app/latest" class="hover:text-blue-400 transition-colors">Latest Episodes</a>
+      <a href="/app/schedules" class="hover:text-blue-400 transition-colors">Schedules</a>
+      <a href="/app/account" class="text-purple-400 hover:text-purple-300 transition-colors">Support Us</a>
+      <a href="/app/home" class="mt-6 px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-medium shadow-lg shadow-blue-500/25">
+        Start Watching
+      </a>
+    </div>
+
+    <!-- Main Hero Section Container -->
+    <div class="relative h-screen w-full overflow-hidden flex items-center justify-center" id="hero-section">
+      <!-- 1. Fullscreen Video Background -->
+      <div class="absolute inset-0 w-full h-full scale-[1.01] transition-transform duration-300" id="video-wrapper">
+        <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover">
+          <source src="https://res.cloudinary.com/dkspaxmnr/video/upload/Smooth_3D_animation_subject_202606241101_usk1kv.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- 2. Dark Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-[#020205] z-10"></div>
+
+      <!-- Ambient Lighting Effects -->
+      <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none glow-bg z-10"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[150px] pointer-events-none glow-bg z-10"></div>
+
+      <!-- 3. Floating Particles Canvas -->
+      <canvas id="particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+      <!-- 4. Animated Interactive Content Card -->
+      <div class="relative z-30 max-w-4xl mx-auto px-6 text-center" id="hero-tilt">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/5 backdrop-blur-md text-blue-400 font-mono text-xs tracking-wider uppercase mb-6 shadow-lg shadow-blue-500/5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping"></span>
+          Next-Generation Experience
+        </div>
+
+        <!-- Title Animelok with Character reveal -->
+        <h1 class="font-display font-extrabold text-6xl md:text-8xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-blue-300 mb-6" id="revealed-title">
+          Animelok
+        </h1>
+
+        <p class="font-display font-semibold text-2xl md:text-3xl text-gray-200 mb-4 tracking-wide">
+          Watch Anime Anywhere.
+        </p>
+
+        <p class="max-w-xl mx-auto text-gray-400 text-sm md:text-base leading-relaxed mb-10">
+          Discover trending anime, latest episodes, and timeless classics in a premium streaming experience. Designed for enthusiasts, optimized for speed.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <a href="/app/home" class="w-full sm:w-auto px-8 py-4 rounded-xl font-medium bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 text-white shadow-xl shadow-blue-500/25 hover:shadow-blue-500/35 border border-white/10 hover:scale-[1.03] transition-all duration-300 flex items-center justify-center gap-2 group">
+            <span>Start Watching</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="/app/anime-list" class="w-full sm:w-auto px-8 py-4 rounded-xl font-medium bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white border border-white/10 hover:border-white/20 hover:scale-[1.03] transition-all duration-300 flex items-center justify-center gap-2">
+            Browse Anime
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 opacity-80" id="scroll-indicator">
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500">Scroll down to explore</span>
+        <div class="w-5 h-8 rounded-full border border-gray-600 flex items-start justify-center p-1.5">
+          <div class="w-1 h-2 rounded-full bg-blue-400 animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features / Highlights Section -->
+    <section class="relative z-30 py-24 px-6 max-w-7xl mx-auto border-t border-white/5 bg-[#020205]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="p-8 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-blue-500/30 shadow-2xl transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-blue-600/10 text-blue-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Cinematic Streaming</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">High fidelity subbed, dubbed, and multi-language feeds backed by high-performance servers.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="p-8 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-purple-500/30 shadow-2xl transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-purple-600/10 text-purple-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Instant Sync Schedules</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Track airtimes automatically for the ongoing spring and summer season lineups direct from Japan.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="p-8 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-blue-500/30 shadow-2xl transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-blue-600/10 text-blue-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Guest Lists & Progress</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Save your favorites and watchlists locally. Instantly resume playback without annoying logins.</p>
+        </div>
+      </div>
+
+      <!-- Legal Disclaimer Mini Info -->
+      <div class="mt-20 p-6 rounded-xl bg-white/[0.01] border border-white/5 text-center max-w-3xl mx-auto">
+        <p class="text-gray-500 text-xs leading-relaxed font-mono">
+          Disclaimer: Animelok does not host any videos on its servers. All streams are served via publicly accessible external providers. No copyright files are hosted on our servers.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-30 py-8 border-t border-white/5 text-center bg-black/60">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <span>© 2026 Animelok. All rights reserved.</span>
+        <div class="flex items-center gap-6">
+          <a href="/app/account" class="hover:text-gray-300 transition-colors">DMCA</a>
+          <a href="/app/account" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+          <a href="/app/account" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vanilla Javascript Logic -->
+    <script>
+      // 1. Mouse Glow Position Tracking
+      const glow = document.getElementById('cursor-glow');
+      document.addEventListener('mousemove', (e) => {
+        glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      });
+
+      // 2. Mobile Drawer Navigation Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileClose = document.getElementById('mobile-menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+      });
+
+      mobileClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('flex');
+        mobileMenu.classList.add('hidden');
+      });
+
+      // 3. Floating Interactive Canvas Particles Engine
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      // Adapt to viewport resize
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      // Particle class
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height + height; // Spawn at or below screen
+          this.vx = (Math.random() - 0.5) * 0.4;
+          this.vy = -(Math.random() * 0.8 + 0.3);
+          this.size = Math.random() * 2 + 0.5;
+          this.alpha = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.y < -10 || this.x < -10 || this.x > width + 10) {
+            this.reset();
+            this.y = height + 10;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(59, 130, 246, ${this.alpha})`;
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Initialize limited count to support low-end devices
+      const maxParticles = window.innerWidth < 768 ? 40 : 100;
+      for (let i = 0; i < maxParticles; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // 4. Parallax scroll effects & Navbar glass state on scroll
+      const navbar = document.getElementById('navbar');
+      const videoWrapper = document.getElementById('video-wrapper');
+      const scrollIndicator = document.getElementById('scroll-indicator');
+
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        
+        // Scale video background slightly
+        const scaleVal = 1 + (scrolled * 0.00015);
+        videoWrapper.style.transform = `translate3d(0, ${scrolled * 0.15}px, 0) scale(${Math.min(scaleVal, 1.08)})`;
+
+        // Darken navigation header
+        if (scrolled > 50) {
+          navbar.classList.add('bg-black/90');
+          navbar.classList.remove('bg-black/40');
+          scrollIndicator.style.opacity = '0';
+        } else {
+          navbar.classList.add('bg-black/40');
+          navbar.classList.remove('bg-black/90');
+          scrollIndicator.style.opacity = '0.8';
+        }
+      });
+
+      // 5. Hero Card Magnetic Mouse Tilt Interaction
+      const tiltCard = document.getElementById('hero-tilt');
+      document.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return; // Disable on tablets and mobile
+        const xVal = (window.innerWidth / 2 - e.clientX) * 0.015;
+        const yVal = (window.innerHeight / 2 - e.clientY) * 0.015;
+        tiltCard.style.transform = `perspective(1000px) rotateY(${-xVal}deg) rotateX(${yVal}deg)`;
+      });
+
+      // 6. Character-by-character Title reveal setup
+      const titleEl = document.getElementById('revealed-title');
+      const titleText = titleEl.textContent.trim();
+      titleEl.innerHTML = '';
+      [...titleText].forEach((c, idx) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = c;
+        span.style.animationDelay = `${idx * 0.08}s`;
+        titleEl.appendChild(span);
+      });
+    </script>
+  </body>
+</html>
